@@ -4,7 +4,9 @@ How the site at [trimrpix.iamjarl.com](https://trimrpix.iamjarl.com) is built an
 before changing anything in `docs/`.
 
 Deployed as plain static files, no build step: what is in `docs/` is exactly what is served. A push
-to `main` that changes `docs/` deploys it (`.github/workflows/deploy-pages.yml`).
+to `main` that changes `docs/`, `tools/date_sitemap.py` or the deploy itself deploys it
+(`.github/workflows/deploy-pages.yml`). If a deploy fails, start a fresh run by hand
+(`gh workflow run deploy-pages.yml --ref main`) rather than re-running the failed one.
 
 ## Shared header and footer
 

@@ -1,13 +1,22 @@
 # Deploys the marketing site (docs/) to GitHub Pages
-# Runs on a push to main that changes docs/, or by hand
+# Runs on a push to main that changes docs/, the sitemap dating or this deploy, or by hand
 # Repo Settings → Pages → Source: GitHub Actions
+#
+# Two jobs, not one. On 2026-11-24 the deploy step asked the API for the artifact
+# a moment after the upload step had made it, and was told there was none. A job
+# boundary gives the upload time to land, which is also how GitHub's own starter
+# workflow is built. If a deploy still fails, start a fresh run by hand: re-running
+# the failed job finds the first attempt's artifact too and refuses to choose.
+#
+# upload-pages-artifact leaves dotfiles out from v4 on. The one in docs/ is
+# .nojekyll, which a deploy from Actions does not use.
 
 name: Deploy marketing site
 
 on:
   push:
     branches: [main]
-    paths: ['docs/**']
+    paths: ['docs/**', 'tools/date_sitemap.py', '.github/workflows/deploy-pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -20,9 +29,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -61,10 +69,17 @@ jobs:
         run: python3 tools/date_sitemap.py
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: docs
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
