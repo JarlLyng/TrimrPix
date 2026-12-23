@@ -1,6 +1,6 @@
 # TrimrPix Privacy Policy
 
-_Last updated: November 2026_
+_Last updated: December 2026_
 
 This is the privacy policy for **TrimrPix for Mac**. A formatted version is at
 <https://trimrpix.iamjarl.com/privacy.html>, and the two say the same thing.
@@ -24,7 +24,8 @@ release breaks and which features earn their place:
 
 - **Crash reports and diagnostics:** what went wrong in the app, Apple's
   diagnostics for hangs, CPU and disk use, and whether a session ended in a
-  crash, with the app version, the macOS version, the Mac model and its locale.
+  crash, with the app version, the macOS version, the Mac model and its
+  language, region and time zone.
 - **Two counts:** that an image was optimized, with its output format (for
   example JPEG), and how many kilobytes it saved. Never what the image was.
 
